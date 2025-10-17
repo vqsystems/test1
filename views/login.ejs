@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome back</h1>
+    <% if (error) { %>
+      <div class="alert error"><%= error %></div>
+    <% } %>
+    <form id="loginForm" method="POST" action="/login" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        <div class="hint" id="emailHint"></div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+        <div class="hint" id="passwordHint"></div>
+      </div>
+      <button id="submitBtn" type="submit">Continue</button>
+    </form>
+    <p class="alt">New here? <a href="/signup">Create an account</a></p>
+  </div>
+  <script src="/js/login.js"></script>
+</body>
+</html>
