@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Enter the 6‑digit code</h1>
+    <p class="sub">We sent a code to <b><%= email %></b> to <%= purpose %>.</p>
+    <% if (etherealLastPreviewUrl) { %>
+      <p class="sub">Dev note: open email preview: <a href="<%= etherealLastPreviewUrl %>" target="_blank">View OTP email</a></p>
+    <% } %>
+
+    <div id="otpInputs" class="otp-inputs" data-email="<%= email %>" data-purpose="<%= purpose %>">
+      <input inputmode="numeric" maxlength="1" />
+      <input inputmode="numeric" maxlength="1" />
+      <input inputmode="numeric" maxlength="1" />
+      <input inputmode="numeric" maxlength="1" />
+      <input inputmode="numeric" maxlength="1" />
+      <input inputmode="numeric" maxlength="1" />
+    </div>
+
+    <div class="hint" id="status"></div>
+
+    <div class="resend">
+      <button id="resendBtn" disabled>Resend code</button>
+      <span id="countdown"></span>
+    </div>
+
+    <p class="alt"><a href="/login">Back</a></p>
+  </div>
+  <script src="/js/verify.js"></script>
+</body>
+</html>

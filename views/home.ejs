@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Hello <%= user.name || user.email %> 👋</h1>
+    <p>You are signed in as <b><%= user.email %></b>.</p>
+    <form method="POST" action="/logout">
+      <button type="submit">Log out</button>
+    </form>
+  </div>
+</body>
+</html>
